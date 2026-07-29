@@ -42,38 +42,6 @@ form.addEventListener('submit', e => {
   formSuccess.style.display = 'flex';
 });
 
-// === FLOATING CTA ===
-const floatingCta = document.getElementById('floating-cta');
-const heroSection = document.getElementById('home');
-
-const observer = new IntersectionObserver(([entry]) => {
-  floatingCta.classList.toggle('visible', !entry.isIntersecting);
-}, { threshold: 0.1 });
-
-observer.observe(heroSection);
-
-// === SCROLL REVEAL ===
-const revealEls = document.querySelectorAll(
-  '.service-card, .why-card, .review-card, .gallery-item, .about-grid, .faq-item'
-);
-
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.style.opacity = '1';
-      entry.target.style.transform = 'translateY(0)';
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-
-revealEls.forEach(el => {
-  el.style.opacity = '0';
-  el.style.transform = 'translateY(28px)';
-  el.style.transition = 'opacity .55s ease, transform .55s ease';
-  revealObserver.observe(el);
-});
-
 // === ACTIVE NAV LINK ON SCROLL ===
 const sections = document.querySelectorAll('section[id]');
 const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
